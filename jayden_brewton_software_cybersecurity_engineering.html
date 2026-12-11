@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayden Brewton — Software & Cybersecurity Engineering</title>
+  <meta name="description" content="Personal portfolio of Jayden Brewton — Computer Science at Kettering University, IT Intern at Martinrea International, and Founder of BrewTecc." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono (Explicitly avoiding Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050507',
+              900: '#0B0B10',
+              850: '#101018',
+              800: '#161622',
+            },
+            royal: {
+              950: '#2E064E',
+              900: '#3B0764',
+              700: '#6D28D9',
+              600: '#7C3AED',
+              400: '#A78BFA',
+            },
+            electric: {
+              600: '#2563EB',
+              400: '#38BDF8',
+            },
+            deepindigo: {
+              900: '#312E81',
+              600: '#4F46E5',
+              400: '#818CF8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base structural rules & editorial precision */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050507;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232334;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6D28D9;
+    }
+
+    /* Hairline architectural grid accent */
+    .hairline-border {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Editorial link underline transition */
+    .terminal-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+    .terminal-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, #7C3AED, #38BDF8);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .terminal-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Subtle hover row shift for Selected Work */
+    .project-row {
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .project-row:hover {
+      background-color: rgba(124, 58, 237, 0.035);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    /* Custom selection color */
+    ::selection {
+      background-color: rgba(124, 58, 237, 0.45);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 selection:bg-royal-600/40">
+
+  <!-- Toast Notification Banner (No alert() calls) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-obsidian-900 border border-royal-600/50 text-slate-100 font-mono text-xs px-4 py-2.5 rounded shadow-2xl flex items-center gap-2.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-electric-400"></span>
+      <span id="toast-message">System notice</span>
+    </div>
+  </div>
+
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian-950/85 border-b hairline-border">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Identity -->
+      <a href="#top" class="font-sans font-medium text-sm sm:text-base tracking-tight text-white hover:text-royal-400 transition-colors">
+        Jayden Brewton
+      </a>
+
+      <!-- Right: Minimal Navigation Links -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-5 sm:gap-7 font-mono text-xs sm:text-[13px] text-slate-400">
+        <a href="https://www.brewtecc.online" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-1">
+          <span>BrewTecc</span>
+          <span class="text-royal-400">↗</span>
+        </a>
+        <a href="#resume" class="hover:text-white transition-colors">
+          Resume
+        </a>
+        <a href="#contact" class="text-slate-200 hover:text-electric-400 transition-colors border border-white/10 hover:border-royal-600/60 bg-obsidian-900/80 px-3 py-1.5 rounded">
+          Let's talk
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section with Subtle Interactive Telemetry Mesh Canvas -->
+    <section class="relative border-b hairline-border overflow-hidden">
+      <!-- Full-bleed Canvas 2D Backdrop -->
+      <canvas id="telemetry-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Subtle radial vignette so typography maintains razor-sharp contrast -->
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-obsidian-950/30 via-transparent to-obsidian-950"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
+        <!-- Monospace Metadata Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs sm:text-[13px] text-slate-400 mb-7">
+          <div class="flex items-center gap-2.5">
+            <span class="text-royal-400">//</span>
+            <span>Cybersecurity &middot; Software &middot; Web Engineering</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-500">
+            <span class="hidden sm:inline text-deepindigo-400/80">GRAND BLANC, MI</span>
+            <span class="px-2 py-0.5 rounded bg-obsidian-900 border hairline-border text-slate-300">2026</span>
+          </div>
+        </div>
+
+        <!-- Tight-Tracking Display Headline -->
+        <h1 class="font-sans font-semibold text-4xl sm:text-6xl md:text-[64px] tracking-[-0.035em] leading-[1.05] text-white mb-6">
+          Jayden Brewton
+        </h1>
+
+        <!-- High-Impact Value Statement -->
+        <p class="max-w-2xl font-sans font-normal text-base sm:text-xl leading-relaxed text-slate-300/90 mb-12">
+          I build custom software, secure web systems, and practical digital tools—from full-stack small business platforms at <a href="https://www.brewtecc.online" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-royal-600/80 underline-offset-4 hover:decoration-electric-400 transition-colors">BrewTecc</a> to enterprise IT infrastructure and security engineering.
+        </p>
+
+        <!-- Action / Metadata Footer Bar inside Hero -->
+        <div class="flex flex-wrap items-center justify-between gap-6 pt-6 border-t hairline-border">
+          <div class="flex flex-wrap items-center gap-5 font-mono text-xs sm:text-[13px]">
+            <a href="#work" class="terminal-link text-white hover:text-royal-400">
+              <span class="text-royal-400">&gt;</span> Selected work
+            </a>
+            <a href="#resume" class="terminal-link text-slate-300 hover:text-electric-400">
+              <span class="text-deepindigo-400">&gt;</span> Curriculum vitae
+            </a>
+            <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-slate-400 hover:text-white">
+              <span class="text-slate-500">&gt;</span> GitHub ↗
+            </a>
+          </div>
+
+          <!-- Minimal Scroll Indicator -->
+          <a href="#work" class="font-mono text-xs text-slate-500 hover:text-slate-300 transition-colors inline-flex items-center gap-1.5">
+            <span>Scroll</span>
+            <span class="text-royal-400">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b hairline-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs text-royal-400 uppercase tracking-widest mb-2">// Index 01 — Engineering &amp; Builds</p>
+          <h2 class="font-sans font-semibold text-2xl sm:text-3xl tracking-tight text-white">Selected Work</h2>
+        </div>
+        <p class="font-mono text-xs text-slate-500">
+          Production systems, compliance tooling &amp; infrastructure labs
+        </p>
+      </div>
+
+      <!-- Editorial Numbered Project Rows -->
+      <div class="border-t hairline-border">
+        <!-- [01] BrewTecc -->
+        <article class="project-row border-b hairline-border py-8 sm:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+            <!-- Index & Year -->
+            <div class="md:col-span-2 flex md:flex-col items-center md:items-start justify-between gap-2 font-mono text-xs">
+              <span class="text-royal-400 font-medium">[01]</span>
+              <span class="text-slate-500">2024 — PRESENT</span>
+            </div>
+
+            <!-- Title & Description -->
+            <div class="md:col-span-7">
+              <div class="flex items-center gap-3 mb-2.5">
+                <h3 class="font-sans font-semibold text-xl text-white tracking-tight">BrewTecc</h3>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-royal-900/40 border border-royal-600/30 text-royal-400">Studio &amp; Platform</span>
+              </div>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-slate-300/90 mb-4">
+                Web development studio rooted in Grand Blanc, Michigan, building fast, hand-coded custom websites for local small businesses without bloated templates or CMS overhead. Engineered for sub-second load performance, clean semantic markup, and direct client ownership.
+              </p>
+              <p class="font-mono text-xs text-slate-400">
+                HTML &middot; CSS &middot; JavaScript &middot; React &middot; Custom Web Architecture
+              </p>
+            </div>
+
+            <!-- Terminal Links -->
+            <div class="md:col-span-3 flex md:flex-col items-start md:items-end justify-start gap-3 font-mono text-xs pt-1">
+              <a href="https://www.brewtecc.online" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-electric-400">
+                <span class="text-royal-400">&gt;</span> Visit brewtecc.online ↗
+              </a>
+              <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-slate-400 hover:text-white">
+                <span class="text-deepindigo-400">&gt;</span> GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- [02] PriVis -->
+        <article class="project-row border-b hairline-border py-8 sm:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+            <div class="md:col-span-2 flex md:flex-col items-center md:items-start justify-between gap-2 font-mono text-xs">
+              <span class="text-electric-400 font-medium">[02]</span>
+              <span class="text-slate-500">SECURITY &amp; IAM</span>
+            </div>
+
+            <div class="md:col-span-7">
+              <div class="flex items-center gap-3 mb-2.5">
+                <h3 class="font-sans font-semibold text-xl text-white tracking-tight">PriVis</h3>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-deepindigo-900/50 border border-deepindigo-600/40 text-deepindigo-400">AD Compliance</span>
+              </div>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-slate-300/90 mb-4">
+                Active Directory compliance, auditing, and alerting utility featuring a synced ADUC Domain Console edition alongside a web-based monitoring architecture. Designed to surface privilege drift, stale accounts, and directory policy anomalies cleanly.
+              </p>
+              <p class="font-mono text-xs text-slate-400">
+                Active Directory &middot; PowerShell &middot; JavaScript &middot; Security Compliance
+              </p>
+            </div>
+
+            <div class="md:col-span-3 flex md:flex-col items-start md:items-end justify-start gap-3 font-mono text-xs pt-1">
+              <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-electric-400">
+                <span class="text-electric-400">&gt;</span> View project ↗
+              </a>
+              <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-slate-400 hover:text-white">
+                <span class="text-deepindigo-400">&gt;</span> GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- [03] Cybersecurity & Systems Engineering Labs -->
+        <article class="project-row border-b hairline-border py-8 sm:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+            <div class="md:col-span-2 flex md:flex-col items-center md:items-start justify-between gap-2 font-mono text-xs">
+              <span class="text-deepindigo-400 font-medium">[03]</span>
+              <span class="text-slate-500">SYSTEMS &amp; LABS</span>
+            </div>
+
+            <div class="md:col-span-7">
+              <div class="flex items-center gap-3 mb-2.5">
+                <h3 class="font-sans font-semibold text-xl text-white tracking-tight">Cybersecurity &amp; Systems Engineering Labs</h3>
+              </div>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-slate-300/90 mb-4">
+                Hands-on network segmentation, VPC architecture, packet analysis, and backend security implementations developed alongside Computer Science coursework at Kettering University. Focused on defensive hardening, Linux administration, and resilient backend design.
+              </p>
+              <p class="font-mono text-xs text-slate-400">
+                Java &middot; Linux &middot; Networking &middot; Cybersecurity &middot; Backend Dev
+              </p>
+            </div>
+
+            <div class="md:col-span-3 flex md:flex-col items-start md:items-end justify-start gap-3 font-mono text-xs pt-1">
+              <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-electric-400">
+                <span class="text-royal-400">&gt;</span> GitHub profile ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dynamic JSON-Driven Resume Section -->
+    <section id="resume" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b hairline-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs text-royal-400 uppercase tracking-widest mb-2">// Index 02 — Structured Record</p>
+          <h2 class="font-sans font-semibold text-2xl sm:text-3xl tracking-tight text-white">Resume &amp; Credentials</h2>
+        </div>
+
+        <!-- Data Source Indicator + Toggleable JSON Inspector Button -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="resume-source-badge" class="font-mono text-[11px] text-slate-400 bg-obsidian-900 border hairline-border px-2.5 py-1.5 rounded">
+            source: embedded #resume-data
+          </span>
+          <button
+            id="toggle-json-drawer"
+            type="button"
+            aria-expanded="false"
+            aria-controls="json-editor-drawer"
+            class="font-mono text-xs text-slate-200 hover:text-white bg-obsidian-900 hover:bg-royal-900/30 border border-royal-600/40 hover:border-royal-500 px-3 py-1.5 rounded transition-colors cursor-pointer"
+          >
+            [ Edit / Inspect resume.json ]
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Live JSON Inspector / Editor Drawer -->
+      <div id="json-editor-drawer" class="hidden mb-12 bg-obsidian-900 border border-royal-600/40 rounded overflow-hidden">
+        <div class="px-4 py-3 bg-obsidian-850 border-b hairline-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-royal-500"></span>
+            <span class="text-slate-200">resume.json</span>
+            <span class="text-slate-500 hidden sm:inline">— Edit JSON below to live-update the rendered resume, or export for GitHub Pages</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <button id="reset-json-btn" type="button" class="px-2.5 py-1 rounded border hairline-border text-slate-400 hover:text-white hover:border-slate-500 transition-colors cursor-pointer">
+              Reset
+            </button>
+            <button id="copy-json-btn" type="button" class="px-2.5 py-1 rounded border hairline-border text-slate-300 hover:text-electric-400 hover:border-electric-400/50 transition-colors cursor-pointer">
+              Copy JSON
+            </button>
+            <button id="download-json-btn" type="button" class="px-2.5 py-1 rounded bg-royal-700 hover:bg-royal-600 text-white transition-colors cursor-pointer">
+              Download resume.json
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <label for="json-editor-textarea" class="sr-only">Resume JSON Configuration</label>
+          <textarea
+            id="json-editor-textarea"
+            rows="14"
+            spellcheck="false"
+            class="w-full bg-obsidian-950 text-slate-200 font-mono text-xs leading-relaxed p-4 rounded border hairline-border focus:outline-none focus:border-royal-500 resize-y"
+          ></textarea>
+          <div class="mt-2.5 flex items-center justify-between font-mono text-xs">
+            <span id="json-status-msg" class="text-electric-400">Valid JSON schema &middot; Live sync active</span>
+            <span class="text-slate-500">Tip: Place resume.json in your repo root for automatic external loading</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rendered Resume Grid (Populated dynamically from JSON) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- Left Column: Experience & Education (7 cols) -->
+        <div class="lg:col-span-7 space-y-12">
+          <!-- Experience -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400 pb-3 mb-6 border-b hairline-border flex items-center justify-between">
+              <span>Experience</span>
+              <span class="text-royal-400">01</span>
+            </h3>
+            <div id="resume-experience-list" class="space-y-8"></div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400 pb-3 mb-6 border-b hairline-border flex items-center justify-between">
+              <span>Education</span>
+              <span class="text-electric-400">02</span>
+            </h3>
+            <div id="resume-education-list" class="space-y-6"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Certifications & Core Stack (5 cols) -->
+        <div class="lg:col-span-5 space-y-12">
+          <!-- Certifications -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400 pb-3 mb-6 border-b hairline-border flex items-center justify-between">
+              <span>Certifications</span>
+              <span class="text-deepindigo-400">03</span>
+            </h3>
+            <div id="resume-certifications-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Technical Stack / Skills -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400 pb-3 mb-6 border-b hairline-border flex items-center justify-between">
+              <span>Core Stack &amp; Infrastructure</span>
+              <span class="text-royal-400">04</span>
+            </h3>
+            <div id="resume-skills-list" class="space-y-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact ("Let's talk") Section -->
+    <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-7">
+          <p class="font-mono text-xs text-royal-400 uppercase tracking-widest mb-2">// Index 03 — Context &amp; Contact</p>
+          <h2 class="font-sans font-semibold text-2xl sm:text-4xl tracking-tight text-white mb-6">
+            Let's talk.
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-300/90 mb-5">
+            Based in Grand Blanc, Michigan, I am pursuing a B.S. in Computer Science at Kettering University while working as an Information Technology Intern at Martinrea International—supporting enterprise infrastructure, endpoint operations, and network reliability.
+          </p>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-400">
+            Alongside my academic and enterprise IT work, I lead <a href="https://www.brewtecc.online" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-royal-400 underline decoration-white/20 underline-offset-4">BrewTecc</a>, building custom-engineered web platforms for Michigan businesses. Reach out regarding software engineering roles, cybersecurity initiatives, or custom web architecture.
+          </p>
+        </div>
+
+        <!-- Direct Outbound Terminal Links -->
+        <div class="md:col-span-5 md:pl-8 md:border-l hairline-border flex flex-col justify-between space-y-6">
+          <div class="font-mono text-xs text-slate-500 uppercase tracking-wider">
+            Direct Channels
+          </div>
+
+          <ul class="space-y-4 font-mono text-sm">
+            <li class="pb-3 border-b hairline-border flex items-center justify-between">
+              <span class="text-slate-500 text-xs">STUDIO</span>
+              <a href="https://www.brewtecc.online" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-royal-400">
+                <span>BrewTecc</span>
+                <span class="text-royal-400">↗</span>
+              </a>
+            </li>
+            <li class="pb-3 border-b hairline-border flex items-center justify-between">
+              <span class="text-slate-500 text-xs">NETWORK</span>
+              <a href="https://www.linkedin.com/in/jayden-brewton" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-electric-400">
+                <span>LinkedIn</span>
+                <span class="text-electric-400">↗</span>
+              </a>
+            </li>
+            <li class="pb-3 border-b hairline-border flex items-center justify-between">
+              <span class="text-slate-500 text-xs">SOURCE</span>
+              <a href="https://github.com/BrewTecc" target="_blank" rel="noopener noreferrer" class="terminal-link text-white hover:text-deepindigo-400">
+                <span>GitHub</span>
+                <span class="text-deepindigo-400">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="border-t hairline-border bg-obsidian-950">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
+      <div>
+        &copy; 2026 Jayden Brewton
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-slate-500">
+        <span>Hosted on GitHub Pages</span>
+        <span class="text-slate-700">&middot;</span>
+        <span>Hand-coded HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded Fallback JSON Resume Data (Editable directly in HTML or overridden via ./resume.json) -->
+  <script id="resume-data" type="application/json">
+  {
+    "name": "Jayden Brewton",
+    "location": "Grand Blanc, Michigan",
+    "experience": [
+      {
+        "role": "Information Technology Intern",
+        "organization": "Martinrea International",
+        "period": "Jan 2026 – Present",
+        "location": "Michigan",
+        "summary": "Supporting enterprise IT infrastructure, endpoint operations, networking, and systems troubleshooting across manufacturing and corporate environments."
+      },
+      {
+        "role": "Founder & Lead Developer",
+        "organization": "BrewTecc",
+        "period": "2024 – Present",
+        "location": "Grand Blanc, MI",
+        "summary": "Designing, engineering, and deploying 100% custom-coded websites and digital infrastructure for Michigan small businesses without bloated templates or CMS overhead."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Kettering University",
+        "period": "Present",
+        "notes": "Focus on software engineering, algorithms, operating systems, and network security."
+      },
+      {
+        "degree": "Cybersecurity & Backend Web Development",
+        "institution": "Kettering University / Independent Study",
+        "period": "2024 – Present",
+        "notes": "Applied network segmentation, VPC architecture, packet analysis, and secure backend systems."
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Google Cybersecurity Certificate",
+        "issuer": "Google",
+        "date": "Apr 2026"
+      },
+      {
+        "title": "IT Specialist – HTML and CSS",
+        "issuer": "Certiport / Pearson VUE",
+        "date": "Apr 2025"
+      },
+      {
+        "title": "IT Specialist – Java",
+        "issuer": "Certiport / Pearson VUE",
+        "date": "May 2024"
+      }
+    ],
+    "skills": [
+      {
+        "category": "Languages",
+        "items": ["Java", "JavaScript (ES6+)", "HTML5", "CSS3", "SQL", "Bash"]
+      },
+      {
+        "category": "Security & Infrastructure",
+        "items": ["Linux (Ubuntu)", "Active Directory", "TCP/IP Networking", "VPC Architecture", "Cybersecurity Fundamentals"]
+      },
+      {
+        "category": "Web & Tools",
+        "items": ["React", "Node.js", "Git / GitHub Pages", "DNS & SSL Management", "MongoDB"]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Application Logic: Telemetry Canvas + Dynamic JSON Resume Engine -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================================
+         1. UTILITY: NON-INTRUSIVE TOAST NOTIFICATION
+         ========================================================================== */
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('opacity-0', 'translate-y-2');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'translate-y-2');
+        }, 2800);
+      }
+
+      /* ==========================================================================
+         2. HERO ARCHITECTURAL TELEMETRY MESH (CANVAS 2D)
+         Subtle, crisp low-opacity grid + connected telemetry nodes in royal purple,
+         deep indigo, and electric blue.
+         ========================================================================== */
+      function initTelemetryCanvas() {
+        const canvas = document.getElementById('telemetry-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let nodes = [];
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        const palette = [
+          'rgba(124, 58, 237, 0.55)',  // Royal Purple #7C3AED
+          'rgba(79, 70, 229, 0.50)',   // Deep Indigo #4F46E5
+          'rgba(56, 189, 248, 0.45)',  // Electric Blue #38BDF8
+        ];
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          createNodes();
+        }
+
+        function createNodes() {
+          // Density scales conservatively with viewport area so it stays crisp and sparse
+          const targetCount = Math.max(18, Math.min(44, Math.floor((width * height) / 22000)));
+          nodes = [];
+          for (let i = 0; i < targetCount; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: (Math.random() - 0.5) * 0.28,
+              radius: Math.random() * 1.3 + 1.1,
+              color: palette[i % palette.length]
+            });
+          }
+        }
+
+        function drawArchitecturalGrid() {
+          const step = 64;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.024)';
+          ctx.lineWidth = 1;
+
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += step) {
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, height);
+          }
+          for (let y = 0; y <= height; y += step) {
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(width, y + 0.5);
+          }
+          ctx.stroke();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+
+          // 1. Subtle architectural coordinate grid
+          drawArchitecturalGrid();
+
+          // 2. Update node coordinates
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          // 3. Draw crisp hairline telemetry edges between nearby nodes
+          const maxDist = 145;
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const dx = nodes[i].x - nodes[j].x;
+              const dy = nodes[i].y - nodes[j].y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < maxDist) {
+                const alpha = (1 - dist / maxDist) * 0.22;
+                ctx.strokeStyle = `rgba(124, 58, 237, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.stroke();
+              }
+            }
+
+            // Subtle cursor proximity tether
+            if (mouse.active) {
+              const mdx = nodes[i].x - mouse.x;
+              const mdy = nodes[i].y - mouse.y;
+              const mDist = Math.hypot(mdx, mdy);
+              if (mDist < 170) {
+                const mAlpha = (1 - mDist / 170) * 0.32;
+                ctx.strokeStyle = `rgba(56, 189, 248, ${mAlpha.toFixed(3)})`;
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // 4. Draw sharp telemetry vertices
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            ctx.fillStyle = n.color;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        // Track pointer relative to hero section
+        const heroSection = canvas.parentElement;
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+        });
+        heroSection.addEventListener('mouseleave', () => {
+          mouse.active = false;
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+      }
+
+      /* ==========================================================================
+         3. DYNAMIC JSON RESUME LOADER, RENDERER & LIVE INSPECTOR
+         Supports external ./resume.json on GitHub Pages with seamless fallback to
+         the inline <script id="resume-data" type="application/json"> block.
+         ========================================================================== */
+      const expContainer = document.getElementById('resume-experience-list');
+      const eduContainer = document.getElementById('resume-education-list');
+      const certContainer = document.getElementById('resume-certifications-list');
+      const skillsContainer = document.getElementById('resume-skills-list');
+      const sourceBadge = document.getElementById('resume-source-badge');
+
+      const toggleDrawerBtn = document.getElementById('toggle-json-drawer');
+      const jsonDrawer = document.getElementById('json-editor-drawer');
+      const jsonTextarea = document.getElementById('json-editor-textarea');
+      const jsonStatusMsg = document.getElementById('json-status-msg');
+      const resetJsonBtn = document.getElementById('reset-json-btn');
+      const copyJsonBtn = document.getElementById('copy-json-btn');
+      const downloadJsonBtn = document.getElementById('download-json-btn');
+
+      let initialResumeData = null;
+
+      function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function renderResume(data) {
+        if (!data || typeof data !== 'object') return;
+
+        // Render Experience
+        if (expContainer && Array.isArray(data.experience)) {
+          expContainer.innerHTML = data.experience
+            .map(
+              (item) => `
+              <div class="relative pl-4 border-l border-royal-600/40 hover:border-royal-400 transition-colors">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h4 class="font-sans font-medium text-base text-white">${escapeHtml(item.role)}</h4>
+                  <span class="font-mono text-xs text-royal-400">${escapeHtml(item.period)}</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 mb-2.5">
+                  ${escapeHtml(item.organization)}${item.location ? ` &middot; ${escapeHtml(item.location)}` : ''}
+                </div>
+                ${item.summary ? `<p class="text-sm leading-relaxed text-slate-300/85">${escapeHtml(item.summary)}</p>` : ''}
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        // Render Education
+        if (eduContainer && Array.isArray(data.education)) {
+          eduContainer.innerHTML = data.education
+            .map(
+              (item) => `
+              <div class="relative pl-4 border-l border-electric-400/35 hover:border-electric-400 transition-colors">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h4 class="font-sans font-medium text-base text-white">${escapeHtml(item.degree)}</h4>
+                  <span class="font-mono text-xs text-electric-400">${escapeHtml(item.period)}</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 mb-2">${escapeHtml(item.institution)}</div>
+                ${item.notes ? `<p class="text-sm leading-relaxed text-slate-300/80">${escapeHtml(item.notes)}</p>` : ''}
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        // Render Certifications
+        if (certContainer && Array.isArray(data.certifications)) {
+          certContainer.innerHTML = data.certifications
+            .map(
+              (cert) => `
+              <div class="p-3.5 rounded bg-obsidian-900/70 border hairline-border hover:border-deepindigo-400/50 transition-colors flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-sans font-medium text-sm text-white leading-snug">${escapeHtml(cert.title)}</h4>
+                  <p class="font-mono text-xs text-slate-400 mt-1">${escapeHtml(cert.issuer)}</p>
+                </div>
+                <span class="font-mono text-[11px] text-deepindigo-400 whitespace-nowrap bg-deepindigo-900/30 border border-deepindigo-600/30 px-2 py-0.5 rounded">
+                  ${escapeHtml(cert.date)}
+                </span>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        // Render Skills
+        if (skillsContainer && Array.isArray(data.skills)) {
+          skillsContainer.innerHTML = data.skills
+            .map(
+              (group) => `
+              <div>
+                <h4 class="font-mono text-xs text-slate-300 mb-2">${escapeHtml(group.category)}</h4>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(Array.isArray(group.items) ? group.items : [])
+                    .map(
+                      (skill) => `
+                      <span class="font-mono text-xs text-slate-300 bg-obsidian-900 border hairline-border hover:border-royal-500/50 px-2.5 py-1 rounded transition-colors">
+                        ${escapeHtml(skill)}
+                      </span>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      function getEmbeddedResumeJson() {
+        const scriptEl = document.getElementById('resume-data');
+        if (!scriptEl) return null;
+        try {
+          return JSON.parse(scriptEl.textContent);
+        } catch (err) {
+          console.error('Failed to parse embedded resume JSON:', err);
+          return null;
+        }
+      }
+
+      async function loadResumeData() {
+        const fallbackData = getEmbeddedResumeJson();
+        initialResumeData = fallbackData;
+
+        // Attempt to fetch external ./resume.json (ideal when deployed on GitHub Pages)
+        try {
+          const response = await fetch('./resume.json', { cache: 'no-store' });
+          if (response.ok) {
+            const externalData = await response.json();
+            initialResumeData = externalData;
+            renderResume(externalData);
+            if (jsonTextarea) jsonTextarea.value = JSON.stringify(externalData, null, 2);
+            if (sourceBadge) sourceBadge.textContent = 'source: ./resume.json (external)';
+            return;
+          }
+        } catch (_err) {
+          // Expected when running locally or before resume.json is added to repo root
+        }
+
+        if (fallbackData) {
+          renderResume(fallbackData);
+          if (jsonTextarea) jsonTextarea.value = JSON.stringify(fallbackData, null, 2);
+          if (sourceBadge) sourceBadge.textContent = 'source: embedded #resume-data';
+        }
+      }
+
+      // JSON Drawer Toggle & Live Editing Handlers
+      if (toggleDrawerBtn && jsonDrawer) {
+        toggleDrawerBtn.addEventListener('click', () => {
+          const isHidden = jsonDrawer.classList.contains('hidden');
+          jsonDrawer.classList.toggle('hidden');
+          toggleDrawerBtn.setAttribute('aria-expanded', String(isHidden));
+          toggleDrawerBtn.textContent = isHidden
+            ? '[ Close resume.json Inspector ]'
+            : '[ Edit / Inspect resume.json ]';
+        });
+      }
+
+      if (jsonTextarea) {
+        jsonTextarea.addEventListener('input', () => {
+          try {
+            const parsed = JSON.parse(jsonTextarea.value);
+            renderResume(parsed);
+            if (jsonStatusMsg) {
+              jsonStatusMsg.textContent = 'Valid JSON schema · Live sync active';
+              jsonStatusMsg.className = 'text-electric-400';
+            }
+          } catch (err) {
+            if (jsonStatusMsg) {
+              jsonStatusMsg.textContent = `Syntax error: ${err.message}`;
+              jsonStatusMsg.className = 'text-rose-400';
+            }
+          }
+        });
+      }
+
+      if (resetJsonBtn && jsonTextarea) {
+        resetJsonBtn.addEventListener('click', () => {
+          if (!initialResumeData) return;
+          jsonTextarea.value = JSON.stringify(initialResumeData, null, 2);
+          renderResume(initialResumeData);
+          if (jsonStatusMsg) {
+            jsonStatusMsg.textContent = 'Reset to initial resume schema';
+            jsonStatusMsg.className = 'text-electric-400';
+          }
+          showToast('Resume JSON reset to default');
+        });
+      }
+
+      if (copyJsonBtn && jsonTextarea) {
+        copyJsonBtn.addEventListener('click', () => {
+          jsonTextarea.select();
+          jsonTextarea.setSelectionRange(0, 99999);
+          try {
+            document.execCommand('copy');
+            showToast('Formatted resume.json copied to clipboard');
+          } catch (_err) {
+            showToast('Unable to copy automatically — select text manually');
+          }
+        });
+      }
+
+      if (downloadJsonBtn && jsonTextarea) {
+        downloadJsonBtn.addEventListener('click', () => {
+          try {
+            // Validate JSON before downloading
+            const parsed = JSON.parse(jsonTextarea.value);
+            const formatted = JSON.stringify(parsed, null, 2);
+            const blob = new Blob([formatted], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'resume.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded resume.json for GitHub repository');
+          } catch (_err) {
+            showToast('Fix JSON syntax errors before downloading');
+          }
+        });
+      }
+
+      // Initialize on load
+      window.addEventListener('DOMContentLoaded', () => {
+        initTelemetryCanvas();
+        loadResumeData();
+      });
+    })();
+  </script>
+</body>
+</html>
