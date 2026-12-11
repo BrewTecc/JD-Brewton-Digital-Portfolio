@@ -335,56 +335,14 @@
           <h2 class="font-sans font-semibold text-2xl sm:text-3xl tracking-tight text-white">Resume &amp; Credentials</h2>
         </div>
 
-        <!-- Data Source Indicator + Toggleable JSON Inspector Button -->
+        <!-- Data Source Indicator + Link to the resume data -->
         <div class="flex flex-wrap items-center gap-3">
           <span id="resume-source-badge" class="font-mono text-[11px] text-slate-400 bg-obsidian-900 border hairline-border px-2.5 py-1.5 rounded">
-            source: embedded #resume-data
+            source: ./resume.json
           </span>
-          <button
-            id="toggle-json-drawer"
-            type="button"
-            aria-expanded="false"
-            aria-controls="json-editor-drawer"
-            class="font-mono text-xs text-slate-200 hover:text-white bg-obsidian-900 hover:bg-royal-900/30 border border-royal-600/40 hover:border-royal-500 px-3 py-1.5 rounded transition-colors cursor-pointer"
-          >
-            [ Edit / Inspect resume.json ]
-          </button>
-        </div>
-      </div>
-
-      <!-- Collapsible Live JSON Inspector / Editor Drawer -->
-      <div id="json-editor-drawer" class="hidden mb-12 bg-obsidian-900 border border-royal-600/40 rounded overflow-hidden">
-        <div class="px-4 py-3 bg-obsidian-850 border-b hairline-border flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 font-mono text-xs">
-            <span class="w-2 h-2 rounded-full bg-royal-500"></span>
-            <span class="text-slate-200">resume.json</span>
-            <span class="text-slate-500 hidden sm:inline">— Edit JSON below to live-update the rendered resume, or export for GitHub Pages</span>
-          </div>
-          <div class="flex items-center gap-2 font-mono text-xs">
-            <button id="reset-json-btn" type="button" class="px-2.5 py-1 rounded border hairline-border text-slate-400 hover:text-white hover:border-slate-500 transition-colors cursor-pointer">
-              Reset
-            </button>
-            <button id="copy-json-btn" type="button" class="px-2.5 py-1 rounded border hairline-border text-slate-300 hover:text-electric-400 hover:border-electric-400/50 transition-colors cursor-pointer">
-              Copy JSON
-            </button>
-            <button id="download-json-btn" type="button" class="px-2.5 py-1 rounded bg-royal-700 hover:bg-royal-600 text-white transition-colors cursor-pointer">
-              Download resume.json
-            </button>
-          </div>
-        </div>
-
-        <div class="p-4">
-          <label for="json-editor-textarea" class="sr-only">Resume JSON Configuration</label>
-          <textarea
-            id="json-editor-textarea"
-            rows="14"
-            spellcheck="false"
-            class="w-full bg-obsidian-950 text-slate-200 font-mono text-xs leading-relaxed p-4 rounded border hairline-border focus:outline-none focus:border-royal-500 resize-y"
-          ></textarea>
-          <div class="mt-2.5 flex items-center justify-between font-mono text-xs">
-            <span id="json-status-msg" class="text-electric-400">Valid JSON schema &middot; Live sync active</span>
-            <span class="text-slate-500">Tip: Place resume.json in your repo root for automatic external loading</span>
-          </div>
+          <a href="./resume.json" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-slate-200 hover:text-white bg-obsidian-900 hover:bg-royal-900/30 border border-royal-600/40 hover:border-royal-500 px-3 py-1.5 rounded transition-colors">
+            [ View resume.json ↗ ]
+          </a>
         </div>
       </div>
 
@@ -498,76 +456,7 @@
     </div>
   </footer>
 
-  <!-- Embedded Fallback JSON Resume Data (Editable directly in HTML or overridden via ./resume.json) -->
-  <script id="resume-data" type="application/json">
-  {
-    "name": "Jayden Brewton",
-    "location": "Grand Blanc, Michigan",
-    "experience": [
-      {
-        "role": "Information Technology Intern",
-        "organization": "Martinrea International",
-        "period": "Jan 2026 – Present",
-        "location": "Michigan",
-        "summary": "Supporting enterprise IT infrastructure, endpoint operations, networking, and systems troubleshooting across manufacturing and corporate environments."
-      },
-      {
-        "role": "Founder & Lead Developer",
-        "organization": "BrewTecc",
-        "period": "2024 – Present",
-        "location": "Grand Blanc, MI",
-        "summary": "Designing, engineering, and deploying 100% custom-coded websites and digital infrastructure for Michigan small businesses without bloated templates or CMS overhead."
-      }
-    ],
-    "education": [
-      {
-        "degree": "B.S. in Computer Science",
-        "institution": "Kettering University",
-        "period": "Present",
-        "notes": "Focus on software engineering, algorithms, operating systems, and network security."
-      },
-      {
-        "degree": "Cybersecurity & Backend Web Development",
-        "institution": "Kettering University / Independent Study",
-        "period": "2024 – Present",
-        "notes": "Applied network segmentation, VPC architecture, packet analysis, and secure backend systems."
-      }
-    ],
-    "certifications": [
-      {
-        "title": "Google Cybersecurity Certificate",
-        "issuer": "Google",
-        "date": "Apr 2026"
-      },
-      {
-        "title": "IT Specialist – HTML and CSS",
-        "issuer": "Certiport / Pearson VUE",
-        "date": "Apr 2025"
-      },
-      {
-        "title": "IT Specialist – Java",
-        "issuer": "Certiport / Pearson VUE",
-        "date": "May 2024"
-      }
-    ],
-    "skills": [
-      {
-        "category": "Languages",
-        "items": ["Java", "JavaScript (ES6+)", "HTML5", "CSS3", "SQL", "Bash"]
-      },
-      {
-        "category": "Security & Infrastructure",
-        "items": ["Linux (Ubuntu)", "Active Directory", "TCP/IP Networking", "VPC Architecture", "Cybersecurity Fundamentals"]
-      },
-      {
-        "category": "Web & Tools",
-        "items": ["React", "Node.js", "Git / GitHub Pages", "DNS & SSL Management", "MongoDB"]
-      }
-    ]
-  }
-  </script>
-
-  <!-- Application Logic: Telemetry Canvas + Dynamic JSON Resume Engine -->
+  <!-- Application Logic: Telemetry Canvas + JSON-driven Resume Renderer -->
   <script>
     (function () {
       'use strict';
@@ -743,25 +632,13 @@
       }
 
       /* ==========================================================================
-         3. DYNAMIC JSON RESUME LOADER, RENDERER & LIVE INSPECTOR
-         Supports external ./resume.json on GitHub Pages with seamless fallback to
-         the inline <script id="resume-data" type="application/json"> block.
+         3. EXTERNAL JSON RESUME LOADER & SECTION RENDERER
          ========================================================================== */
       const expContainer = document.getElementById('resume-experience-list');
       const eduContainer = document.getElementById('resume-education-list');
       const certContainer = document.getElementById('resume-certifications-list');
       const skillsContainer = document.getElementById('resume-skills-list');
       const sourceBadge = document.getElementById('resume-source-badge');
-
-      const toggleDrawerBtn = document.getElementById('toggle-json-drawer');
-      const jsonDrawer = document.getElementById('json-editor-drawer');
-      const jsonTextarea = document.getElementById('json-editor-textarea');
-      const jsonStatusMsg = document.getElementById('json-status-msg');
-      const resetJsonBtn = document.getElementById('reset-json-btn');
-      const copyJsonBtn = document.getElementById('copy-json-btn');
-      const downloadJsonBtn = document.getElementById('download-json-btn');
-
-      let initialResumeData = null;
 
       function escapeHtml(str) {
         if (typeof str !== 'string') return '';
@@ -858,119 +735,20 @@
         }
       }
 
-      function getEmbeddedResumeJson() {
-        const scriptEl = document.getElementById('resume-data');
-        if (!scriptEl) return null;
-        try {
-          return JSON.parse(scriptEl.textContent);
-        } catch (err) {
-          console.error('Failed to parse embedded resume JSON:', err);
-          return null;
-        }
-      }
-
       async function loadResumeData() {
-        const fallbackData = getEmbeddedResumeJson();
-        initialResumeData = fallbackData;
-
-        // Attempt to fetch external ./resume.json (ideal when deployed on GitHub Pages)
         try {
-          const response = await fetch('./resume.json', { cache: 'no-store' });
-          if (response.ok) {
-            const externalData = await response.json();
-            initialResumeData = externalData;
-            renderResume(externalData);
-            if (jsonTextarea) jsonTextarea.value = JSON.stringify(externalData, null, 2);
-            if (sourceBadge) sourceBadge.textContent = 'source: ./resume.json (external)';
-            return;
+          const response = await fetch('./resume.json');
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
           }
-        } catch (_err) {
-          // Expected when running locally or before resume.json is added to repo root
+
+          const resumeData = await response.json();
+          renderResume(resumeData);
+          if (sourceBadge) sourceBadge.textContent = 'source: ./resume.json';
+        } catch (error) {
+          console.error('Failed to load resume.json:', error);
+          if (sourceBadge) sourceBadge.textContent = 'error: unable to load ./resume.json';
         }
-
-        if (fallbackData) {
-          renderResume(fallbackData);
-          if (jsonTextarea) jsonTextarea.value = JSON.stringify(fallbackData, null, 2);
-          if (sourceBadge) sourceBadge.textContent = 'source: embedded #resume-data';
-        }
-      }
-
-      // JSON Drawer Toggle & Live Editing Handlers
-      if (toggleDrawerBtn && jsonDrawer) {
-        toggleDrawerBtn.addEventListener('click', () => {
-          const isHidden = jsonDrawer.classList.contains('hidden');
-          jsonDrawer.classList.toggle('hidden');
-          toggleDrawerBtn.setAttribute('aria-expanded', String(isHidden));
-          toggleDrawerBtn.textContent = isHidden
-            ? '[ Close resume.json Inspector ]'
-            : '[ Edit / Inspect resume.json ]';
-        });
-      }
-
-      if (jsonTextarea) {
-        jsonTextarea.addEventListener('input', () => {
-          try {
-            const parsed = JSON.parse(jsonTextarea.value);
-            renderResume(parsed);
-            if (jsonStatusMsg) {
-              jsonStatusMsg.textContent = 'Valid JSON schema · Live sync active';
-              jsonStatusMsg.className = 'text-electric-400';
-            }
-          } catch (err) {
-            if (jsonStatusMsg) {
-              jsonStatusMsg.textContent = `Syntax error: ${err.message}`;
-              jsonStatusMsg.className = 'text-rose-400';
-            }
-          }
-        });
-      }
-
-      if (resetJsonBtn && jsonTextarea) {
-        resetJsonBtn.addEventListener('click', () => {
-          if (!initialResumeData) return;
-          jsonTextarea.value = JSON.stringify(initialResumeData, null, 2);
-          renderResume(initialResumeData);
-          if (jsonStatusMsg) {
-            jsonStatusMsg.textContent = 'Reset to initial resume schema';
-            jsonStatusMsg.className = 'text-electric-400';
-          }
-          showToast('Resume JSON reset to default');
-        });
-      }
-
-      if (copyJsonBtn && jsonTextarea) {
-        copyJsonBtn.addEventListener('click', () => {
-          jsonTextarea.select();
-          jsonTextarea.setSelectionRange(0, 99999);
-          try {
-            document.execCommand('copy');
-            showToast('Formatted resume.json copied to clipboard');
-          } catch (_err) {
-            showToast('Unable to copy automatically — select text manually');
-          }
-        });
-      }
-
-      if (downloadJsonBtn && jsonTextarea) {
-        downloadJsonBtn.addEventListener('click', () => {
-          try {
-            // Validate JSON before downloading
-            const parsed = JSON.parse(jsonTextarea.value);
-            const formatted = JSON.stringify(parsed, null, 2);
-            const blob = new Blob([formatted], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'resume.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Downloaded resume.json for GitHub repository');
-          } catch (_err) {
-            showToast('Fix JSON syntax errors before downloading');
-          }
-        });
       }
 
       // Initialize on load

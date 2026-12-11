@@ -1,0 +1,65 @@
+{
+  "name": "Jayden Brewton",
+  "location": "Grand Blanc, Michigan",
+  "experience": [
+    {
+      "role": "Information Technology Intern",
+      "organization": "Martinrea International",
+      "period": "Jan 2026 – Present",
+      "location": "Michigan",
+      "summary": "Supporting enterprise IT infrastructure, endpoint operations, networking, and systems troubleshooting across manufacturing and corporate environments."
+    },
+    {
+      "role": "Founder & Lead Developer",
+      "organization": "BrewTecc",
+      "period": "April 2025 – Present",
+      "location": "Grand Blanc, MI",
+      "summary": "Designing, engineering, and deploying 100% custom-coded websites and digital infrastructure for Michigan small businesses without bloated templates or CMS overhead."
+    }
+  ],
+  "education": [
+    {
+      "degree": "A.A.S. Networking and Cybersecurity",
+      "institution": "Mott Community College / Independent Study",
+      "period": "2024 – Present",
+      "notes": "Applied network segmentation, VPC architecture, packet analysis, and secure backend systems."
+    },
+    {
+      "degree": "B.S. in Computer Science",
+      "institution": "Kettering University",
+      "period": "Present",
+      "notes": "Focus on software engineering, algorithms, operating systems, and network security."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Google Cybersecurity Certificate",
+      "issuer": "Google",
+      "date": "Apr 2026"
+    },
+    {
+      "title": "IT Specialist – HTML and CSS",
+      "issuer": "Certiport / Pearson VUE",
+      "date": "Apr 2025"
+    },
+    {
+      "title": "IT Specialist – Java",
+      "issuer": "Certiport / Pearson VUE",
+      "date": "May 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Java", "JavaScript (ES6+)", "HTML5", "CSS3", "SQL", "Bash"]
+    },
+    {
+      "category": "Security & Infrastructure",
+      "items": ["Linux (Ubuntu)", "Active Directory", "Windows Administration", "TCP/IP Networking", "VPC Architecture", "Cybersecurity Fundamentals"]
+    },
+    {
+      "category": "Web & Tools",
+      "items": ["React", "Node.js", "Git / GitHub Pages", "DNS & SSL Management", "MongoDB"]
+    }
+  ]
+}
